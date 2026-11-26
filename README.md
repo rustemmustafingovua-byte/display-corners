@@ -1,5 +1,12 @@
 # Display Corners
 
+[![Build](https://github.com/rustemmustafingovua-byte/display-corners/actions/workflows/build.yml/badge.svg)](https://github.com/rustemmustafingovua-byte/display-corners/actions/workflows/build.yml)
+[![Release](https://img.shields.io/github/v/release/rustemmustafingovua-byte/display-corners)](https://github.com/rustemmustafingovua-byte/display-corners/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+**Репозиторий:** https://github.com/rustemmustafingovua-byte/display-corners
+**Последний релиз:** https://github.com/rustemmustafingovua-byte/display-corners/releases/latest
+
 Лёгкая фоновая утилита для macOS: рисует **небольшие чёрные скруглённые уголки на всех четырёх углах каждого подключённого экрана** — сверху и снизу, во всех приложениях и на всех рабочих столах. Форма простая круговая, радиус фиксированный (по умолчанию 14 pt), на глаз не подбирается и не зависит от системного контура панели.
 
 ## Поведение
