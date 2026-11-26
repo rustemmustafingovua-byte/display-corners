@@ -157,6 +157,24 @@ else
   echo "SKIP: no launchd agent running"
 fi
 
+echo "=== 8. Window metadata (all displays)"
+AGENT_PID=$(agent_pid)
+if [ -n "$AGENT_PID" ]; then
+  swiftc -O "$ROOT/tests/window_info.swift" -o "$CAP/window_info" 2>/dev/null
+  INFO=$("$CAP/window_info" "$AGENT_PID")
+  echo "$INFO"
+  SCREENS=$(printf '%s\n' "$INFO" | awk '/^screens=/{split($1,a,"=");print a[2]}')
+  WINDOWS=$(printf '%s\n' "$INFO" | awk '/^windows=/{split($1,a,"=");print a[2]}')
+  BAD_SHARE=$(printf '%s\n' "$INFO" | grep -c 'sharing=0' || true)
+  [ "$WINDOWS" = "$SCREENS" ] && ok "one overlay per attached display ($WINDOWS/$SCREENS)" || bad "overlay count $WINDOWS != displays $SCREENS"
+  [ "$BAD_SHARE" -ge 1 ] && [ "$BAD_SHARE" = "$WINDOWS" ] \
+    && ok "all overlays excluded from capture (sharing=0)" || bad "sharing state mismatch"
+  printf '%s\n' "$INFO" | grep -q 'layer=1000' \
+    && ok "overlay window level is screenSaver (1000)" || bad "unexpected window level"
+else
+  echo "SKIP: no launchd agent running"
+fi
+
 echo
 echo "_RESULT: $PASS passed, $FAIL failed. Captures: $CAP"
 exit $((FAIL > 0))

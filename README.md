@@ -47,7 +47,7 @@ DISPLAY_CORNERS_RADIUS=20 ~/Library/Application\ Support/DisplayCorners/DisplayC
 
 ## Самопроверка
 
-`scripts/verify.sh` делает скриншоты в `tests/captures/` и проверяет 11 assertion-ов:
+`scripts/verify.sh` делает скриншоты в `tests/captures/` и проверяет 14 assertion-ов:
 
 | Проверка | Результат |
 |---|---|
@@ -58,6 +58,7 @@ DISPLAY_CORNERS_RADIUS=20 ~/Library/Application\ Support/DisplayCorners/DisplayC
 | 5 кадров в Mission Control / при переключении спейсов — углы на месте | PASS |
 | восстановление после `kill -9` (LaunchAgent KeepAlive) | PASS |
 | простой CPU (дельта `ps -o time`) | PASS (0.00 с за 3 с) |
+| по одному оверлею на каждый экран, `sharing=0`, уровень 1000 | PASS |
 
 Розовые клинья в отладочном кадре видны и сверху, и снизу; `tests/check.py` проверяет нижнюю пару как эталон формы.
 
@@ -67,4 +68,4 @@ DISPLAY_CORNERS_RADIUS=20 ~/Library/Application\ Support/DisplayCorners/DisplayC
 - `Sources/DisplayCorners/CornerWindowController.swift` — по одному окну на каждый экран, спейсы, sharing, радиус;
 - `Sources/DisplayCorners/FullscreenWatcher.swift` — событийное обнаружение полноэкранного режима **для каждого display ID**;
 - `Sources/DisplayCorners/Log.swift`, `main.swift`;
-- `LaunchAgent/com.local.display-corners.plist`, `Info.plist`, `scripts/`, `tests/`.
+- `LaunchAgent/com.local.display-corners.plist`, `Info.plist`, `scripts/`, `tests/` (включая `window_info.swift` — метаданные окон).
